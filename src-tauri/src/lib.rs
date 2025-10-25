@@ -1,3 +1,11 @@
+// モジュール宣言
+mod crypto;
+mod repository;
+mod llm;
+mod markdown;
+mod models;
+mod parsers;
+
 // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
 #[tauri::command]
 fn greet(name: &str) -> String {
