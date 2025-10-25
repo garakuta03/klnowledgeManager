@@ -3,8 +3,10 @@ use crate::models::ResourceType;
 use async_trait::async_trait;
 use pdf_extract::extract_text;
 
+#[allow(dead_code)]
 pub struct PDFParser;
 
+#[allow(dead_code)]
 impl PDFParser {
     pub fn new() -> Self {
         PDFParser

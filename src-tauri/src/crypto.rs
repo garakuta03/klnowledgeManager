@@ -27,6 +27,7 @@ impl Crypto {
     pub fn encrypt(&self, data: &[u8]) -> Result<(Vec<u8>, Vec<u8>, Vec<u8>), String> {
         let mut nonce_bytes = [0u8; NONCE_SIZE];
         OsRng.fill_bytes(&mut nonce_bytes);
+        #[allow(deprecated)]
         let nonce = Nonce::from_slice(&nonce_bytes);
 
         let ciphertext = self.cipher
@@ -41,6 +42,7 @@ impl Crypto {
     }
 
     pub fn decrypt(&self, encrypted: &[u8], nonce: &[u8], tag: &[u8]) -> Result<Vec<u8>, String> {
+        #[allow(deprecated)]
         let nonce = Nonce::from_slice(nonce);
 
         // 暗号文と認証タグを結合

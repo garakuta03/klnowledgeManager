@@ -30,10 +30,11 @@ async fn upload_pdf(
 ) -> Result<String, String> {
     let id = Uuid::new_v4().to_string();
 
-    // 暗号化
-    let crypto = state.crypto.lock().unwrap();
-    let (encrypted, iv, tag) = crypto.encrypt(&pdf_data)?;
-    drop(crypto);
+    // 暗号化（スコープを分離してMutexGuardを確実に解放）
+    let (encrypted, iv, tag) = {
+        let crypto = state.crypto.lock().unwrap();
+        crypto.encrypt(&pdf_data)?
+    };
 
     // テキスト抽出
     let text = extract_text_from_pdf(&pdf_data)?;

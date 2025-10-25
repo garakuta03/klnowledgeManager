@@ -5,7 +5,7 @@ pub async fn convert_to_markdown(
     text: &str,
     provider: &LLMProvider,
 ) -> Result<String, String> {
-    let client = LLMClient::new(provider.clone());
+    let _client = LLMClient::new(provider.clone());
 
     let system_prompt = r#"あなたはPDF書類をMarkdownに変換するアシスタントです。
 

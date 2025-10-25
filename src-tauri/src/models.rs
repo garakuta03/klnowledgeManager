@@ -64,6 +64,7 @@ pub struct PDFMetadata {
 }
 
 // Webクリップメタデータ (Phase 3)
+#[allow(dead_code)]
 #[derive(Debug, Serialize, Deserialize)]
 pub struct WebClipMetadata {
     pub url: String,
@@ -74,6 +75,7 @@ pub struct WebClipMetadata {
 }
 
 // Twitterお気に入りメタデータ (Phase 3)
+#[allow(dead_code)]
 #[derive(Debug, Serialize, Deserialize)]
 pub struct TwitterMetadata {
     pub tweet_id: String,
@@ -86,6 +88,7 @@ pub struct TwitterMetadata {
 }
 
 // ディープリサーチメタデータ (Phase 3)
+#[allow(dead_code)]
 #[derive(Debug, Serialize, Deserialize)]
 pub struct ResearchMetadata {
     pub query: String,
@@ -95,6 +98,7 @@ pub struct ResearchMetadata {
 }
 
 // 汎用メタデータ（どのタイプにも使える）
+#[allow(dead_code)]
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ResourceMetadata {
@@ -120,6 +124,7 @@ pub struct LLMProvider {
 }
 
 // 検索結果 (Phase 2で使用)
+#[allow(dead_code)]
 #[derive(Debug, Serialize, Deserialize)]
 pub struct SearchResult {
     pub resource: Resource,
